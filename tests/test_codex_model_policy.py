@@ -33,13 +33,13 @@ def test_crlf_only_role_file_is_accepted_without_policy_drift(tmp_path: Path) ->
 def test_semantic_model_drift_in_role_file_is_still_rejected(tmp_path: Path) -> None:
     home = _temp_codex_home(tmp_path)
     role = home / "agents" / "default.toml"
-    role.write_bytes(role.read_bytes().replace(b'gpt-6.1-terra', b'gpt-6-astra', 1))
+    role.write_bytes(role.read_bytes().replace(b'gpt-6.3-astra', b'gpt-6-astra', 1))
 
     with pytest.raises(POLICY.PolicyDrift, match="role template drift: default"):
         POLICY.check(home, ROOT)
 
 
-def test_high_root_reasoning_effort_is_rejected_and_apply_preserves_other_settings(
+def test_invalid_root_reasoning_effort_is_rejected_and_apply_preserves_other_settings(
     tmp_path: Path,
 ) -> None:
     home = _temp_codex_home(tmp_path)
@@ -48,7 +48,7 @@ def test_high_root_reasoning_effort_is_rejected_and_apply_preserves_other_settin
         b'approval_policy = "never"\n'
         + config.read_bytes().replace(
             b'model_reasoning_effort = "medium"',
-            b'model_reasoning_effort = "high"',
+            b'model_reasoning_effort = "invalid"',
             1,
         )
     )
@@ -76,6 +76,20 @@ def test_shipped_policy_rejects_forbidden_gpt56_model_contract(tmp_path: Path) -
 
     with pytest.raises(
         POLICY.PolicyError,
-        match="default model policy must pin root, review, and execution to gpt-6.1-terra",
+        match="default model policy must pin root, review, and execution to gpt-6.3-astra",
     ):
         POLICY.load_policy(root)
+
+
+def test_explicit_astra_high_survives_setup(tmp_path: Path) -> None:
+    home = _temp_codex_home(tmp_path)
+    config = home / "config.toml"
+    config.write_bytes(config.read_bytes().replace(
+        b'model_reasoning_effort = "medium"', b'model_reasoning_effort = "high"', 1
+    ))
+    POLICY.check(home, ROOT)
+    POLICY.apply(home, ROOT)
+    after = POLICY.parse_config(config)
+    assert after["model"] == "gpt-6.3-astra"
+    assert after["model_reasoning_effort"] == "high"
+    assert after["review_model"] == "gpt-6.3-astra"

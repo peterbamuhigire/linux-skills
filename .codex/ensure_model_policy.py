@@ -49,8 +49,8 @@ def load_policy(root: Path) -> tuple[dict, str, dict[str, bytes]]:
         raise PolicyError(f"cannot read shipped policy: {exc}") from exc
     if not isinstance(policy, dict) or any(not isinstance(policy.get(k), str) or not policy[k] for k in ("root_model", "review_model")):
         raise PolicyError("policy root_model/review_model must be non-empty strings")
-    if any(policy.get(key) != "gpt-6.1-terra" for key in ("root_model", "review_model", "execution_model")):
-        raise PolicyError("the Codex default model policy must pin root, review, and execution to gpt-6.1-terra")
+    if any(policy.get(key) != "gpt-6.3-astra" for key in ("root_model", "review_model", "execution_model")):
+        raise PolicyError("the Codex default model policy must pin root, review, and execution to gpt-6.3-astra")
     effort = policy.get("reasoning_effort")
     if effort != "medium":
         raise PolicyError("the Codex default reasoning_effort must be medium (high needs a recorded reason)")
@@ -116,7 +116,7 @@ def set_root_keys(text: str, policy: dict) -> str:
     # Preserve the owner's explicit high-reasoning selection. Installing the
     # default policy must not silently demote an already selected Astra session.
     selected = tomllib.loads(text) if text.strip() else {}
-    preserve_astra = (selected.get('model') == 'gpt-6-astra'
+    preserve_astra = (selected.get('model') in ('gpt-6-astra', 'gpt-6.2-astra', 'gpt-6.3-astra')
                       and selected.get('model_reasoning_effort') == 'high')
     first_table = re.search(r"(?m)^[ \t]*\[", text)
     cut = first_table.start() if first_table else len(text)
@@ -211,7 +211,9 @@ def expected(home: Path, policy: dict, policy_text: str, templates: dict[str, by
                 shipped = tomllib.loads(data.decode("utf-8"))
             except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
                 raise PolicyError(f"invalid existing role file {role}: {exc}") from exc
-            if set(existing) - set(shipped) or ("developer_instructions" in existing and existing.get("developer_instructions") != shipped.get("developer_instructions")):
+            def normalise_model(value: str) -> str:
+                return re.sub(r"pinned to gpt-6\.(?:1-terra|2-sol|3-astra)\.", "pinned to gpt-6.3-astra.", value)
+            if set(existing) - set(shipped) or ("developer_instructions" in existing and normalise_model(existing.get("developer_instructions", "")) != normalise_model(shipped.get("developer_instructions", ""))):
                 raise PolicyError(f"existing role file {role} contains user restrictions; adoption required")
         out[role_path] = data
     return out
@@ -242,7 +244,7 @@ def check(home: Path, root: Path) -> None:
         raise PolicyDrift("Codex config.toml is missing")
     parsed = parse_config(config_path)
     selected = (parsed.get('model'), parsed.get('model_reasoning_effort'))
-    allowed = {(policy['root_model'], policy['reasoning_effort']), ('gpt-6-astra', 'high')}
+    allowed = {(policy['root_model'], policy['reasoning_effort']), ('gpt-6-astra', 'high'), ('gpt-6.2-astra', 'high'), ('gpt-6.3-astra', 'high')}
     if selected not in allowed or parsed.get("review_model") != policy["review_model"]:
         raise PolicyDrift("root model policy drift")
     expected_files = expected(home, policy, policy_text, templates)

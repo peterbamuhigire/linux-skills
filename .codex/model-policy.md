@@ -1,37 +1,43 @@
 ## Codex model and delegation policy
 
-Peter's rule, effective 2026-11-16. Apply only in Codex. Claude and other
-consumers retain their own model selection and all domain-engine capabilities.
+Peter's rule, effective 2026-12-12. Apply only in Codex. This overrides
+generic model-class routing. Other hosts retain their models and domain gates.
 
-- Root/orchestrator, final reviewer, and execution subagents default to
-  `gpt-6.1-terra` with medium reasoning.
-- Use `gpt-6-astra` only when Peter explicitly selects it for a task that needs
-  its additional capability, using high reasoning. Astra is never selected automatically.
-- Every spawned role must explicitly use `gpt-6.1-terra` with medium reasoning
-  unless Peter has manually selected Astra for that task. On hosts that prohibit
-  model overrides with full-history forks, use a bounded-context or no-history
-  fork with a sufficient task brief. Preserve the selected model through nested
-  execution.
+- Default root, review and execution roles to `gpt-6.3-astra` with medium
+  reasoning unless the owner selected a different model or effort. Preserve
+  explicit selections and running sessions. Apply the default to new sessions.
+- Check the active host and account catalogue. If Astra 6.3 is unavailable,
+  use the approved `gpt-6.1-terra`/medium fallback when available and report it.
+  If neither is available, report the limitation without guessing a substitute
+  or weakening acceptance checks.
+- Before spawning, check the actual delegation catalogue and role constraints,
+  which can differ from the CLI catalogue. Pin each new role to the available
+  approved model and reasoning level. If overrides require a no-history fork,
+  provide a sufficient bounded brief. Preserve the selected model through
+  nested execution. This policy does not itself authorise delegation.
 - Give each worker its outcome, context, exact scope, file ownership,
-  constraints, acceptance checks and evidence handoff. Use parallel writers
-  only for independent ownership. Keep trivial tasks with the root.
-- On worker failure, record it, inspect the cause, narrow or retry the task,
-  and return unresolved decisions to the user. Never silently substitute
-  another model or claim delegation occurred without an actual spawn.
+  constraints, acceptance checks and evidence handoff. Parallel writers need
+  independent ownership. Keep trivial tasks with the root.
+- Disclose missing files, unavailable tools/models, failed calls and other
+  blockers promptly, with the affected outcome and next viable step. Record
+  worker failures, inspect the cause and narrow or retry safely. Never imply
+  delegation, verification or completion without observed evidence.
 - Before final delivery, the assigned model reviews the real diff and relevant
-  tests, integrates material findings, resolves conflicts and waits for required
+  tests, resolves material findings and conflicts, and waits for required
   agents. Missing tests, sources or reviewers remain `NOT_ASSESSED`.
-- Every Kaizen operation MUST check current official model releases and the
-  active runtime/account model catalogue before retaining or proposing changes
-  to the model policy. Record dated source URLs, model IDs, availability,
-  task-fit evidence, cost/latency/quality considerations, uncertainties and a
-  retain/change decision. Newer does not automatically mean better. Use the
-  Digital Research currentness gate; do not infer latest status from memory.
-- These pins remain until Peter authorises a verified replacement. A new
-  release triggers evaluation, not a silent model switch. If current sources
-  or model selection are unavailable, report the limitation and leave the
-  model evaluation `NOT_ASSESSED`; do not weaken the engine's other gates.
-- Configuration applies to newly started sessions; do not claim a running
-  root changed models because a file was edited. Report any session override
-  or unavailable pin. This is a configuration and agent-instruction policy,
-  not an administrative restriction on the user's model controls.
+- Every Kaizen checks current official releases AND the active runtime/account
+  catalogue. Record dated URLs, model IDs, availability by surface, task fit,
+  cost/latency/quality evidence and uncertainty, and a retain/change decision.
+  Use the retained research currentness workflow. Vendor benchmarks and API
+  token prices do not establish local task savings or subscription charges.
+- Keep stable prompt prefixes unchanged where the host supports it; append
+  new instructions and task updates. Never let cache optimisation override
+  current user instructions, compaction needs, privacy or correctness.
+- These defaults remain until Peter authorises a verified replacement. Recheck
+  on a release, catalogue or host change. Missing evidence stays `NOT_ASSESSED`.
+  Preserve permissions, billing mode, tools, data boundaries and domain gates;
+  no model update authorises publishing or administrative changes.
+
+On 12 December 2026 the [OpenAI Codex availability guidance](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits)
+and the local CLI and delegation catalogues were checked. Verify availability
+again on the actual execution surface.
