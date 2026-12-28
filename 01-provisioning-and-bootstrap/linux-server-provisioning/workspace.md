@@ -1,4 +1,4 @@
-﻿# Guided development workstation
+# Guided development workstation
 
 Use for "set up my workspace", moving to a new disk or rebuilding a development machine. Start with discovery. Never run server bootstrap steps just because someone wants local development.
 
@@ -28,9 +28,17 @@ Offer all eligible, last N hours, named exceptions or none per non-site group. A
 
 - Core: Git, LFS, GitHub CLI, terminal, PowerShell 7, VS Code, 7-Zip, ripgrep, jq, curl and mkcert.
 - Web: individual Apache 2.4, PHP 8.4, Composer, Xdebug, MySQL 8.4 LTS, database GUI, managed Node LTS, npm, pnpm and TypeScript. Check bcmath, curl, fileinfo, gd, intl, mbstring, mysqli, openssl, pdo_mysql, sodium, zip and XML against Composer requirements.
-- Mobile: Android Studio, SDK, JDK 17, Kotlin and project toolchains. Read Gradle wrappers, version catalogs and framework manifests before adding more JDKs, Flutter, containers or virtualization.
+- Android is mandatory on every development PC, including when no mobile repository is selected. Android Studio is optional. Read Gradle wrappers, version catalogs and framework manifests before adding more JDKs, Flutter, containers or virtualization.
 - Research and publishing: Python 3.13, pip, uv, isolated JupyterLab, pandas, NumPy, matplotlib, SciPy, Pandoc, MiKTeX, LibreOffice and Blender.
 - Assistants: Codex and Claude Code, one canonical checkout per engine. Check current vendor specifications, existing manifests and registrations. Review hooks, inline skill hooks, commands, executable references and MCP permissions before enabling anything. Avoid duplicate names. Test a harmless invocation in each runner with user-approved data.
+
+## Mandatory Android baseline
+
+Install and verify the Android SDK command-line tools, platform-tools (including adb), a supported JDK (start with 17), a stable SDK platform and matching build-tools on every development PC. This is independent of GitHub login, chosen groups and the repository age filter. Respect explicit user restrictions and report any missing requirement as blocked. Offer Android Studio separately, especially when existing editors or JAD tools cover the workflow. Never infer IDE consent from the Android baseline.
+
+Use the SDK manager's actual package list, including minor platform versions. Keep the SDK and Gradle cache on the development volume. Set ANDROID_HOME and verify it resolves to the installed SDK. Add platform-tools and the active command-line tools bin to the user PATH once. Use the supported CLI for the host. Obtain any required license acceptance from the user. Do not automatically enable virtualization, USB debugging or remote adb.
+
+With no checkout, verify java -version, adb version, installed packages, an android.jar platform file and a working aapt2 version. With projects, inspect the wrapper, version catalog, compile SDK, Kotlin or Kotlin Multiplatform plugins and Java toolchain before adding missing versions side by side. Review wrapper provenance and build logic before running a local debug build. Record CLI and build outcomes separately. Leave release signing and publishing untouched.
 
 ## Execution and acceptance
 
@@ -43,6 +51,8 @@ Keep services on loopback. Use a unique local database and least-privilege ident
 Generate reusable health, installation, clone, update, plugin sync/check, disk and service start/stop scripts. Verify versions by absolute path, imports with the intended interpreter, offline document conversions, build output and clean Git status. Record paths, URLs, test results, blockers and next checks in a private README, agent guides, installation report, inventory and plugin registry. Redact secrets and private source. Rerun discovery and require zero duplicate installs, registrations, hosts or clones. Roll back only changes recorded as yours. Never publish, push or deploy as part of setup.
 
 ## Regression scenarios
+
+- Empty repository selection still requires the Android baseline. Declining Android Studio must not remove adb or SDK packages.
 
 - Connector works but local login fails. Request interactive login once and continue independent work.
 - A 72-hour filter includes the exact boundary. An older selected engine with an exemption passes. An unnamed website always fails.

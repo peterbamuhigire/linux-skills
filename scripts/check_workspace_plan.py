@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from workspace_plan import plan
 
 
@@ -8,6 +9,15 @@ class Selection(unittest.TestCase):
                           selected={"Skills": ["demo/tool"]}, sites=[],
                           repositories=[dict(full_name="demo/tool", group="Skills",
                                              website=False, pushed_at="2026-01-01T00:00:00Z")])
+
+    def test_android_baseline_survives_empty_selection(self):
+        self.sheet["selected"] = {}
+        self.assertEqual(list(plan(self.sheet)), [])
+        guide = Path(__file__).resolve().parents[1] / "01-provisioning-and-bootstrap/linux-server-provisioning/workspace.md"
+        instructions = guide.read_text(encoding="utf-8")
+        for term in ("including when no mobile", "Android Studio is optional", "adb version",
+                     "ANDROID_HOME", "android.jar", "aapt2 version"):
+            self.assertIn(term, instructions)
 
     def test_boundary(self):
         self.assertEqual(list(plan(self.sheet)), ["demo/tool"])
