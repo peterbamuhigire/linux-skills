@@ -1,6 +1,6 @@
 ---
 name: linux-server-provisioning
-description: Use when interactively provisioning a fresh Debian/Ubuntu or RHEL-family server after first boot, including identity, admin access, updates, firewall, services, and verification. Use linux-cloud-init for unattended first boot and linux-config-management for repeatable fleet state.
+description: Use when setting up a developer workspace with GitHub, or when interactively provisioning a fresh Debian/Ubuntu or RHEL-family server after first boot, including identity, admin access, updates, firewall, services, and verification. Use linux-cloud-init for unattended first boot and linux-config-management for repeatable fleet state.
 license: MIT
 metadata:
   portable: true
@@ -46,6 +46,8 @@ server. In `sk-*` scripts use the `common.sh` primitives (`pkg_install`,
 
 <!-- dual-compat-start -->
 ## Use when
+
+- For "set up my workspace" or a developer workstation, follow [guided workspace setup](workspace.md) first. Keep this path separate from server provisioning.
 
 - Building a fresh Ubuntu/Debian server for production use.
 - Standardizing a new host before application deployment.

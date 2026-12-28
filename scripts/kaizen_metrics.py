@@ -310,7 +310,7 @@ def touched_skill_metrics(root: Path, skills: dict[str, Path], coverage: dict[st
         return {"status": "NOT_ASSESSED", "reason": "Git worktree unavailable"}
 
     skill_dirs = sorted(
-        ((str(path.parent.relative_to(root)), name) for name, path in skills.items()),
+        ((path.parent.relative_to(root).as_posix(), name) for name, path in skills.items()),
         key=lambda item: len(item[0]),
         reverse=True,
     )

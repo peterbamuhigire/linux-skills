@@ -1,4 +1,6 @@
 [
+  {"prompt": "set up my workspace", "expected": "linux-server-provisioning", "kind": "positive", "id": "positive-workspace-0"},
+  {"prompt": "configure a developer workstation with GitHub repository selection", "expected": "linux-server-provisioning", "kind": "positive", "id": "positive-workspace-1"},
   {"id":"positive-cloud-init","kind":"positive","prompt":"Create cloud-init user-data for a new Ubuntu VM","expected":"linux-cloud-init"},
   {"id":"positive-dns","kind":"positive","prompt":"Configure an authoritative BIND DNS zone with DNSSEC","expected":"linux-dns-server"},
   {"id":"positive-mail","kind":"positive","prompt":"Set up Postfix Dovecot SPF DKIM and DMARC","expected":"linux-mail-server"},

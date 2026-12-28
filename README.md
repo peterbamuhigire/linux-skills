@@ -1,5 +1,7 @@
 # Linux Skills
 
+[Set up a development workspace](01-provisioning-and-bootstrap/linux-server-provisioning/workspace.md) with guided stack and repository selection.
+
 Linux Skills is an operations engine for administering Linux servers and the network equipment around them. It gives an AI agent (Claude Code, Codex and others) or a person 48 skills that cover a host's working life, from provisioning and hardening to recovery, plus Cisco IOS review. A hub skill, `linux-sysadmin`, routes each request to the narrowest specialist.
 
 Every procedure names its target, preconditions, a bounded change, a rollback route and a verification step. Changes are preview-first and need explicit authority. Evidence that is unavailable is recorded as `NOT ASSESSED`, never assumed.
